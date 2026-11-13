@@ -282,7 +282,7 @@ export const Musica: React.FC<{ src: string | null; total: number; voz?: [number
   src,
   total,
   voz = [],
-  volumen = 0.16,
+  volumen = 0.8,
 }) => {
   if (!src) return null;
   return (
@@ -293,7 +293,7 @@ export const Musica: React.FC<{ src: string | null; total: number; voz?: [number
         const entrada = interpolate(f, [0, 20], [0, 1], LIMITE);
         const salida = interpolate(f, [total - 50, total - 4], [1, 0], LIMITE);
         const hablando = voz.some(([a, b]) => f >= a - 6 && f <= b + 6);
-        return volumen * entrada * salida * (hablando ? 0.42 : 1);
+        return volumen * entrada * salida * (hablando ? 0.2 : 1);
       }}
     />
   );
