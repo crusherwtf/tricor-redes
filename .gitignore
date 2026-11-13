@@ -1,0 +1,8 @@
+node_modules
+cola
+out
+.media
+.env
+*.log
+public/_dia
+muestras

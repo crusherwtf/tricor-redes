@@ -1,0 +1,22 @@
+{
+  "name": "tricor-redes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor de publicaciones de Tricor (Instagram y TikTok): plantillas en Remotion y publicación automática.",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.486",
+    "@remotion/layout-utils": "4.0.486",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.486"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.6.0"
+  }
+}

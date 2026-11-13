@@ -1,0 +1,22 @@
+name: Renovar el token de Meta (Tricor)
+
+# Domingos a las 20:00 UTC. El token dura 60 días y se renueva cada semana, así que
+# nunca llega a caducar. El token vive en Supabase (tricor.redes_kv).
+on:
+  schedule:
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+jobs:
+  refrescar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Renovar
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node motor/refrescar-token.mjs

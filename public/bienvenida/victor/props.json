@@ -1,0 +1,25 @@
+{
+  "voz": [
+    {
+      "src": "bienvenida/victor/voz-0.mp3",
+      "dur": 1.624
+    },
+    {
+      "src": "bienvenida/victor/voz-1.mp3",
+      "dur": 5.732
+    },
+    {
+      "src": "bienvenida/victor/voz-2.mp3",
+      "dur": 8.86
+    },
+    {
+      "src": "bienvenida/victor/voz-3.mp3",
+      "dur": 3.184
+    },
+    {
+      "src": "bienvenida/victor/voz-4.mp3",
+      "dur": 2.256
+    }
+  ],
+  "musica": null
+}
