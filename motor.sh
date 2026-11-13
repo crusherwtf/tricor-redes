@@ -19,9 +19,8 @@ if [ -z "${REDES_ENSAYO:-}" ]; then
   YA=$?
   if [ "$YA" -eq 0 ]; then exit 0; fi
 else
-  # Ensayo: sin tocar el estado y, por defecto, sin gastar caracteres de voz.
+  # Ensayo: sin tocar el estado.
   export REDES_NO_GUARDAR_ESTADO=1
-  if [ -z "${REDES_CON_VOZ:-}" ]; then export REDES_SIN_VOZ=1; fi
 fi
 
 CARPETA=$(node motor/generar.mjs ${1:+"$1"})

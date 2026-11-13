@@ -4,7 +4,7 @@
 //   node motor/generar.mjs [tipo]     tipo ∈ oficial|trampa|psico|orto|dato|ingles|carrusel
 //
 // Por stdout sale SOLO la ruta de la carpeta; los logs van por stderr.
-// Variables: REDES_SOLO_PROPS=1 (sin voz ni render), REDES_SIN_VOZ=1, REDES_NO_GUARDAR_ESTADO=1, REDES_SIN_ESTADO=1.
+// Variables: REDES_SOLO_PROPS=1 (sin voz ni render), REDES_CON_VOZ=1 (por defecto no hay voz), REDES_NO_GUARDAR_ESTADO=1, REDES_SIN_ESTADO=1.
 import { writeFileSync, mkdirSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ, hoyMadrid, diaSemanaMadrid, leerEstado, guardarEstado, ejecutar } from './util.mjs';
@@ -40,8 +40,9 @@ const dirDia = path.join(RAIZ, 'public', '_dia');
 if (!soloProps && composicion !== 'Carrusel') {
   rmSync(dirDia, { recursive: true, force: true }); // fuera restos de otros días
 }
-if (!soloProps && CON_VOZ.has(tipo) && process.env.REDES_SIN_VOZ) log('REDES_SIN_VOZ: el reel sale sin voz.');
-else if (!soloProps && CON_VOZ.has(tipo)) {
+// Decisión del dueño (13-nov-2026): las piezas salen SIN voz. La locución queda disponible
+// solo si se pide expresamente con REDES_CON_VOZ=1.
+if (!soloProps && CON_VOZ.has(tipo) && process.env.REDES_CON_VOZ === '1' && !process.env.REDES_SIN_VOZ) {
   const letra = 'ABCD'[props.correcta];
   const trozos = [props.enunciado, `La correcta es la ${letra}. ${props.opciones[props.correcta]}`];
   const tomas = await locutar(trozos, path.join(carpeta, 'voz'));

@@ -84,11 +84,11 @@ La duración la calcula cada composición con `calculateMetadata` a partir de la
 
 | Día | tipo | Composición | Voz |
 |---|---|---|---|
-| lunes | `oficial` | Quiz (modo oficial) | sí |
+| lunes | `oficial` | Quiz (modo oficial) | no (opcional con `REDES_CON_VOZ=1`) |
 | martes | `dato` | Dato | no |
 | miércoles | `psico` | Quiz (modo psico) | no |
 | jueves | `orto` | Orto | no |
-| viernes | `trampa` | Quiz (modo trampa) | sí |
+| viernes | `trampa` | Quiz (modo trampa) | no (opcional con `REDES_CON_VOZ=1`) |
 | sábado | `carrusel` | Carrusel | no |
 | domingo | `ingles` | Quiz (modo ingles) | no |
 
