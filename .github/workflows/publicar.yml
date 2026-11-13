@@ -1,11 +1,11 @@
 name: Publicación diaria de Tricor en redes
 
-# Cron DESACTIVADO de momento: solo se lanza a mano (workflow_dispatch).
+# Publicación diaria ACTIVADA el 13-nov-2026 con el visto bueno del dueño.
 # 12:10 UTC = 13:10 en Madrid en invierno, 14:10 en verano (GitHub solo entiende UTC).
-# se activa cuando el dueño dé el visto bueno
+# A mano (workflow_dispatch) sigue siendo ensayo por defecto.
 on:
-  # schedule:
-  #   - cron: '10 12 * * *'
+  schedule:
+    - cron: '10 12 * * *'
   workflow_dispatch:
     inputs:
       ensayo:
