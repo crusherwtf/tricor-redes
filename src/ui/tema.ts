@@ -50,11 +50,11 @@ export const porLargo = (texto: string, tramos: [number, number][]): number => {
 };
 
 // Líneas que ocupará un texto (estimación: Inter mide de media ~0,55 em por letra).
-export const lineas = (texto: string, px: number, ancho: number, factor = 0.55): number =>
+export const lineas = (texto: string, px: number, ancho: number, factor = 0.5): number =>
   Math.max(1, Math.ceil((texto.length * px * factor * 1.07) / ancho));
 
 // El tamaño más grande de la lista con el que el texto cabe en `maxLineas`.
-export const pxQueCabe = (texto: string, ancho: number, maxAlto: number, candidatos: number[], interlinea = 1.2, factor = 0.55): number => {
+export const pxQueCabe = (texto: string, ancho: number, maxAlto: number, candidatos: number[], interlinea = 1.2, factor = 0.5): number => {
   for (const px of candidatos) if (lineas(texto, px, ancho, factor) * px * interlinea <= maxAlto) return px;
   return candidatos[candidatos.length - 1];
 };

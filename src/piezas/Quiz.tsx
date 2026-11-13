@@ -129,17 +129,17 @@ export const Quiz: React.FC<QuizProps> = (p) => {
     const pe = baseEnunciado * k;
     const po = baseOpcion * k;
     const h = baseHolgura * k;
-    let alto = 60 + 34 + (entradilla ? 62 : 0) + lineas(cuerpo, pe, ANCHO_UTIL, 0.56) * pe * 1.13;
+    let alto = 60 + 34 + (entradilla ? 62 : 0) + lineas(cuerpo, pe, ANCHO_UTIL, 0.5) * pe * 1.13;
     // Con rejilla las cuatro opciones siguen a la vista al responder: se reserva sitio para el porqué.
     if (rejilla)
       alto +=
         48 + 2 * (Math.max(68, po * 1.2) + 2 * h + 5) + 20 +
-        (p.explicacion ? 94 + lineas(p.explicacion, 38, ANCHO_UTIL, 0.54) * 38 * 1.24 : 0);
+        (p.explicacion ? 94 + lineas(p.explicacion, 38, ANCHO_UTIL, 0.48) * 38 * 1.24 : 0);
     else
       alto +=
         42 +
         3 * 18 +
-        p.opciones.reduce((a, o) => a + Math.max(68, lineas(o, po, ANCHO_UTIL - 68 - 22 - 84 - h, 0.54) * po * 1.2) + 2 * h + 5, 0);
+        p.opciones.reduce((a, o) => a + Math.max(68, lineas(o, po, ANCHO_UTIL - 68 - 22 - 84 - h, 0.48) * po * 1.2) + 2 * h + 5, 0);
     return alto;
   };
   let k = 1;
@@ -150,13 +150,13 @@ export const Quiz: React.FC<QuizProps> = (p) => {
   // Hueco que queda para la explicación: con rejilla las cuatro opciones siguen a la vista;
   // en lista, las tres falladas se pliegan y queda casi toda la pantalla.
   const altoLista =
-    60 + 34 + (entradilla ? 62 : 0) + lineas(cuerpo, pxEnunciado, ANCHO_UTIL, 0.56) * pxEnunciado * 1.13 + 42 +
-    Math.max(68, lineas(p.opciones[p.correcta] ?? "", pxOpcion, ANCHO_UTIL - 174 - holgura, 0.54) * pxOpcion * 1.2) + 2 * holgura + 5;
-  const reservado = rejilla && p.explicacion ? 94 + lineas(p.explicacion, 38, ANCHO_UTIL, 0.54) * 38 * 1.24 : 0;
+    60 + 34 + (entradilla ? 62 : 0) + lineas(cuerpo, pxEnunciado, ANCHO_UTIL, 0.5) * pxEnunciado * 1.13 + 42 +
+    Math.max(68, lineas(p.opciones[p.correcta] ?? "", pxOpcion, ANCHO_UTIL - 174 - holgura, 0.48) * pxOpcion * 1.2) + 2 * holgura + 5;
+  const reservado = rejilla && p.explicacion ? 94 + lineas(p.explicacion, 38, ANCHO_UTIL, 0.48) * 38 * 1.24 : 0;
   const hueco = ALTO_UTIL - (rejilla ? altoBloque(k) - reservado : altoLista) - 44 - 50;
-  const conTricoExp = hueco >= 240 && lineas(p.explicacion, 36, ANCHO_UTIL - 330, 0.54) * 36 * 1.24 <= hueco;
+  const conTricoExp = hueco >= 240 && lineas(p.explicacion, 36, ANCHO_UTIL - 330, 0.48) * 36 * 1.24 <= hueco;
   const anchoExp = conTricoExp ? ANCHO_UTIL - 330 : ANCHO_UTIL;
-  const pxExp = pxQueCabe(p.explicacion, anchoExp, Math.max(120, hueco), [54, 48, 43, 39, 36, 33, 30], 1.24, 0.54);
+  const pxExp = pxQueCabe(p.explicacion, anchoExp, Math.max(120, hueco), [54, 48, 43, 39, 36, 33, 30], 1.24, 0.48);
 
   const rev = spring({ frame: f - fReveal, fps, config: { damping: 20, stiffness: 150 } });
   const revelado = f >= fReveal;

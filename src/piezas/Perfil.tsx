@@ -13,15 +13,15 @@ export const Perfil: React.FC<{ fondo: "tinta" | "papel" }> = ({ fondo }) => (
     <div
       style={{
         position: "absolute",
-        left: "27%",
-        right: "27%",
-        top: "76%",
+        left: "30%",
+        right: "30%",
+        top: "85%",
         height: 54,
         borderRadius: "50%",
         background: fondo === "tinta" ? "rgba(0,0,0,0.45)" : "rgba(14,31,21,0.16)",
         filter: "blur(22px)",
       }}
     />
-    <Img src={staticFile("marca/trico_cara.png")} style={{ width: 660, position: "relative", top: 30 }} />
+    <Img src={staticFile("marca/trico_pulgar.png")} style={{ height: 800, position: "relative", top: 18, left: -8 }} />
   </AbsoluteFill>
 );

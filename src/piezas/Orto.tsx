@@ -78,10 +78,10 @@ export const Orto: React.FC<OrtoProps> = (p) => {
   const trozos = trocear(p.frase, p.marcables);
   const iFalta = p.falta ? p.marcables.indexOf(p.falta) : -1;
   // La frase, lo más grande que quepa en cinco líneas; la regla, en lo que quede hasta el pie.
-  const px = pxQueCabe(p.frase, 952, 600, [136, 120, 106, 94, 84, 76], 1.36, 0.6);
-  const altoFrase = lineas(p.frase, px, 952, 0.6) * px * 1.36;
-  const huecoRegla = 1440 - (540 + altoFrase + 60 + 46);
-  const pxRegla = pxQueCabe(p.regla, 952 - 330, Math.max(120, huecoRegla), [56, 50, 45, 40, 36, 32], 1.25, 0.54);
+  const px = pxQueCabe(p.frase, 952, 600, [136, 120, 106, 94, 84, 76], 1.36, 0.5);
+  const altoFrase = lineas(p.frase, px, 952, 0.5) * px * 1.36;
+  const huecoRegla = 1390 - (540 + altoFrase + 60 + 46);
+  const pxRegla = pxQueCabe(p.regla, 952 - 330, Math.max(120, huecoRegla), [56, 50, 45, 40, 36, 32], 1.25, 0.48);
   const ambar = MODO.orto;
 
   return (

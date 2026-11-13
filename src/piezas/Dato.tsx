@@ -63,9 +63,9 @@ export const Dato: React.FC<DatoProps> = (p) => {
   ]);
   const ANCHO_UTIL = 952;
   const alto = (k: number) =>
-    60 + 60 + lineas(p.pregunta, basePregunta * k, ANCHO_UTIL, 0.56) * basePregunta * k * 1.12 + 56 +
-    lineas(p.respuesta, baseRespuesta * k, ANCHO_UTIL - 92, 0.57) * baseRespuesta * k * 1.08 + 84 + 40 +
-    Math.max(p.dato ? lineas(p.dato, 46 * k, ANCHO_UTIL - 330, 0.54) * 46 * k * 1.26 + 26 : 0, 300 * k) + (p.fuente ? 60 : 0);
+    60 + 60 + lineas(p.pregunta, basePregunta * k, ANCHO_UTIL, 0.5) * basePregunta * k * 1.12 + 56 +
+    lineas(p.respuesta, baseRespuesta * k, ANCHO_UTIL - 92, 0.5) * baseRespuesta * k * 1.08 + 84 + 40 +
+    Math.max(p.dato ? lineas(p.dato, 46 * k, ANCHO_UTIL - 330, 0.48) * 46 * k * 1.26 + 26 : 0, 300 * k) + (p.fuente ? 60 : 0);
   let k = 1;
   while (k > 0.6 && alto(k) > 1050) k -= 0.03;
   const pxPregunta = Math.round(basePregunta * k);
