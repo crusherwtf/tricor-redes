@@ -7,6 +7,11 @@ on:
     - cron: '0 20 * * 0'
   workflow_dispatch:
 
+# actions: write solo para el último paso (mantener vivas las tareas programadas)
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   refrescar:
     runs-on: ubuntu-latest
@@ -20,3 +25,12 @@ jobs:
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node motor/refrescar-token.mjs
+      # En un repositorio público GitHub apaga las tareas programadas tras 60 días sin cambios.
+      - name: Mantener vivas las tareas programadas
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in publicar.yml refrescar-token.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable"
+          done
